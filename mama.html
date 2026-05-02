@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>🎁 Mamá Power: PowerPoint de Risa y Corazón 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Fredoka+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fce5d4 0%, #f8cfb5 100%);
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        /* Contenedor estilo PowerPoint card */
+        .presentation-container {
+            max-width: 1100px;
+            width: 100%;
+            background: #fffef7;
+            border-radius: 48px 48px 56px 56px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2), 0 0 0 8px #ffeedd, 0 0 0 12px #ffaa77;
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* Cada slide con scroll suave en móvil si el contenido es muy alto */
+        .slide {
+            display: none;
+            padding: 24px 20px 35px 20px;
+            animation: fadeSlide 0.4s ease-out;
+            background: #fffef7;
+            min-height: 560px;
+            flex-direction: column;
+            justify-content: center;
+            max-height: 85vh;
+            overflow-y: auto;
+            scrollbar-width: thin;
+        }
+
+        .slide.active-slide {
+            display: flex;
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+            width: 100%;
+        }
+
+        /* Marco de imagen responsive con aspecto cuidado */
+        .img-frame {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 20px 28px -12px rgba(0, 0, 0, 0.35);
+            border: 5px solid white;
+            background: #ffefdd;
+            transition: transform 0.25s ease;
+        }
+
+        .img-frame img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            display: block;
+            transition: all 0.3s;
+        }
+
+        .img-frame:active img {
+            transform: scale(1.01);
+        }
+
+        /* Tipografía adaptativa */
+        h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: clamp(1.5rem, 6vw, 2.2rem);
+            color: #c23b22;
+            text-shadow: 2px 2px 0 #ffcd94;
+            text-align: center;
+            margin-top: 6px;
+            line-height: 1.2;
+            padding: 0 8px;
+        }
+
+        .caption {
+            font-size: clamp(0.95rem, 4vw, 1.35rem);
+            font-weight: 700;
+            background: #ffe3b5;
+            padding: 10px 20px;
+            border-radius: 60px;
+            color: #9b3a1c;
+            text-align: center;
+            max-width: 95%;
+            box-shadow: 0 4px 0 #ddb582;
+        }
+
+        .special-message {
+            font-size: clamp(0.9rem, 3.8vw, 1.2rem);
+            background: #fff2e5;
+            padding: 16px 20px;
+            border-radius: 42px;
+            color: #a14122;
+            line-height: 1.45;
+            text-align: center;
+            width: 100%;
+            border-left: 6px solid #ff8866;
+            margin-top: 5px;
+        }
+
+        .mother-joke {
+            font-size: clamp(0.85rem, 3.5vw, 1rem);
+            background: #ffefcf;
+            display: inline-block;
+            margin-top: 12px;
+            padding: 8px 14px;
+            border-radius: 50px;
+        }
+
+        /* Navegación fácil para móvil */
+        .nav-controls {
+            background: #fff1e0;
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-top: 3px dashed #ffb47b;
+        }
+
+        .btn-nav {
+            background: #ff9472;
+            border: none;
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.15s linear;
+            font-family: 'Fredoka One', cursive;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 0 #a14224;
+            flex: 1;
+            justify-content: center;
+            min-width: 110px;
+        }
+
+        .btn-nav:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #a14224;
+        }
+
+        .slide-counter {
+            background: #e9c9ae;
+            padding: 6px 18px;
+            border-radius: 100px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #4f2a18;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .progress-bar {
+            height: 7px;
+            background: #ffdec2;
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #ff6f4a;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .funny-sticker {
+            font-size: 0.85rem;
+            background: #fff0bb;
+            padding: 6px 14px;
+            border-radius: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        footer {
+            background: #ffddbb;
+            text-align: center;
+            padding: 12px 12px;
+            font-size: 0.75rem;
+            color: #b1512a;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Ajustes para móvil muy pequeño */
+        @media (max-width: 550px) {
+            body {
+                padding: 12px;
+            }
+            .slide {
+                padding: 18px 14px 28px;
+                min-height: 520px;
+            }
+            .btn-nav {
+                padding: 8px 12px;
+                font-size: 0.85rem;
+                gap: 6px;
+            }
+            .slide-counter {
+                font-size: 0.9rem;
+                padding: 4px 14px;
+            }
+            .special-message {
+                padding: 12px 14px;
+            }
+            .img-frame {
+                border-width: 3px;
+                border-radius: 30px;
+            }
+        }
+
+        /* Toque cómodo para los botones */
+        @media (hover: hover) {
+            .btn-nav:hover {
+                background: #ff7a50;
+                transform: scale(1.02);
+            }
+        }
+
+        /* Scroll elegante */
+        .slide::-webkit-scrollbar {
+            width: 5px;
+        }
+        .slide::-webkit-scrollbar-track {
+            background: #ffe3cf;
+            border-radius: 10px;
+        }
+        .slide::-webkit-scrollbar-thumb {
+            background: #ffb185;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="presentation-container">
+    <div id="slidesContainer">
+        <!-- Las slides se generarán dinámicamente con JS (portada + 10 fotos) -->
+    </div>
+
+    <div class="nav-controls">
+        <button class="btn-nav" id="prevBtn"><i class="fas fa-arrow-left"></i> <span>Anterior</span></button>
+        <div class="slide-counter">
+            <i class="fas fa-chalkboard-user"></i> <span id="currentSlide">1</span> / <span id="totalSlides">11</span>
+        </div>
+        <button class="btn-nav" id="nextBtn"><span>Siguiente</span> <i class="fas fa-arrow-right"></i></button>
+    </div>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <footer>
+        <i class="fas fa-laugh-squint"></i> Modo mamá Powerpresentation · Toca las fotos · <i class="fas fa-heart" style="color:#e34d2e"></i> Hecho con risas
+    </footer>
+</div>
+
+<script>
+    // ============================================================
+    // DATOS DE LAS 10 FOTOS (cambia 'imgSrc' por tus imágenes reales)
+    // textos cómicos y sentimentales, listos para móvil.
+    // ============================================================
+    const fotosData = [
+        {   // Foto 1
+            imgSrc: "https://via.placeholder.com/800x600/FFD6B0/FFFFFF?text=📸+Mi+Súper+Mamá+1",
+            titulo: "🌞 La Maestra del Caos Matutino 🌞",
+            mensaje: "Mamá, eres la única que puede servir cereal con chiste y darme la mejor energía del día. ¡Gracias por tus ocurrencias legendarias! 🥣😂"
+        },
+        {   // Foto 2
+            imgSrc: "https://via.placeholder.com/800x600/F7C59F/FFFFFF?text=📸+Selfie+Épica+2",
+            titulo: "🤳 ¡Reina del Filtro Natural! 🤳",
+            mensaje: "Esa foto donde sales tan bella y yo hago mueca. Contigo aprendí que la belleza está en la autenticidad y las risas locas. ¡Eres mi sol! ❤️🤪"
+        },
+        {   // Foto 3
+            imgSrc: "https://via.placeholder.com/800x600/F2B48C/FFFFFF?text=📸+Mamá+Tech+3",
+            titulo: "💻 ¡La Hacker Emocional! 💻",
+            mensaje: "Te veo pelear con el control remoto y termino riendo, pero siempre me enseñas paciencia. ¡Eres la crack de mi corazón! 🖱️💕"
+        },
+        {   // Foto 4
+            imgSrc: "https://via.placeholder.com/800x600/EDA27A/FFFFFF?text=📸+Flores+y+Amor+4",
+            titulo: "🌼 Jardín de Abrazos 🌼",
+            mensaje: "Entre flores y atardeceres, me regalaste el don de soñar. Gracias por cada consejo con olor a tierra mojada y mucho cariño. 🌻🧡"
+        },
+        {   // Foto 5
+            imgSrc: "https://via.placeholder.com/800x600/E8915A/FFFFFF?text=📸+Cocina+Loca+5",
+            titulo: "🍳 ¡MasterChef Desastre Divino! 🍳",
+            mensaje: "Aunque a veces quemes los huevos, me alimentas con el ingrediente secreto: ¡AMOR! Eres la Gordon Ramsay de la ternura. 🥚🔥😘"
+        },
+        {   // Foto 6
+            imgSrc: "https://via.placeholder.com/600x450/DA804A/FFFFFF?text=📸+Mascarilla+Party+6",
+            titulo: "🎭 Spa & Carcajadas 🎭",
+            mensaje: "Entre pepinos y cremas, nos reímos como niñas. Eres mi mejor compañera de skincare y de vida. ¡Te amo, mamá bella! 🥒💚"
+        },
+        {   // Foto 7
+            imgSrc: "https://via.placeholder.com/800x600/CC6F3A/FFFFFF?text=📸+Aventura+Radical+7",
+            titulo: "🎢 Montaña Rusa de Risas 🎢",
+            mensaje: "En ese juego grité más por tus ocurrencias que por las vueltas. Contigo cualquier paseo es una historia épica. ¡Eres mi adrenalina feliz! 😆🎡"
+        },
+        {   // Foto 8
+            imgSrc: "https://via.placeholder.com/800x600/BE5F2A/FFFFFF?text=📸+Pastel+Memorable+8",
+            titulo: "🎂 ¡La Dueña del Pastel! 🎂",
+            mensaje: "La foto que prueba que el pastel lo compartimos con crema en la nariz. Gracias por hacerme reír hasta en los cumpleaños. ¡Eres única! 🍰🎉"
+        },
+        {   // Foto 9
+            imgSrc: "https://via.placeholder.com/800x600/AF4F1A/FFFFFF?text=📸+Abrazo+Eterno+9",
+            titulo: "🤗 Terapia de Abrazo Express 🤗",
+            mensaje: "Un abrazo tuyo cura cualquier herida y multiplica la felicidad. Eres mi lugar favorito del mundo. Te necesito siempre 💖🌟"
+        },
+        {   // Foto 10
+            imgSrc: "https://via.placeholder.com/800x600/9F3F0A/FFFFFF?text=📸+Orgullo+Brutal+10",
+            titulo: "🏆 ¡Mamá del Año (y de la vida)! 🏆",
+            mensaje: "Por hacerme reír, llorar de emoción y enseñarme a ser fuerte y cariñoso. ¡Gracias por TODO, mi súper heroína favorita! 🦸‍♀️💐💝"
+        }
+    ];
+
+    let totalSlides = 1 + fotosData.length;  // portada + 10 fotos = 11
+    let currentIndex = 0;
+    let slidesContainer = document.getElementById('slidesContainer');
+
+    // Función para construir TODAS las diapositivas (responsive-ready)
+    function buildCompleteSlides() {
+        slidesContainer.innerHTML = '';
+
+        // ----- PORTADA (slide 1 con humor y sentimiento) -----
+        const portadaDiv = document.createElement('div');
+        portadaDiv.className = 'slide';
+        portadaDiv.setAttribute('data-index', '0');
+        portadaDiv.innerHTML = `
+            <div class="slide-content">
+                <div class="img-frame">
+                    <img id="portadaImg" src="https://via.placeholder.com/800x600/FFD6B0/FFFFFF?text=🐣+Mamá+Brilla+con+estas+10+fotos+🐣" alt="Powerpoint mamá">
+                </div>
+                <h2>📸 ¡PowerPoint Mamá Style! 📸</h2>
+                <div class="caption">🎤 LA PRESENTACIÓN MÁS CÓMICA Y SENTIDA 🎤</div>
+                <div class="special-message">
+                    <i class="fas fa-heart" style="color:#ff6b6b"></i> Para la mujer que me da risas, lecciones y abrazos infinitos.
+                    <div class="mother-joke">🤣 ¡Alerta de chistes malos, fotos tesoro y mucho amor! 🤣   <i class="fas fa-arrow-down"></i> Desliza o toca siguiente</div>
+                </div>
+                <div class="funny-sticker"><i class="fas fa-mobile-alt"></i> ¡Toca las flechas o desliza! · 10 fotos épicas</div>
+            </div>
+        `;
+        slidesContainer.appendChild(portadaDiv);
+
+        // ----- Generar 10 diapositivas para cada foto con datos personalizados -----
+        for (let i = 0; i < fotosData.length; i++) {
+            const foto = fotosData[i];
+            const slide = document.createElement('div');
+            slide.className = 'slide';
+            slide.setAttribute('data-index', (i+1).toString());
+            // Construimos el HTML con la imagen y textos
+            slide.innerHTML = `
+                <div class="slide-content">
+                    <div class="img-frame">
+                        <img src="${foto.imgSrc}" alt="Foto especial mamá ${i+1}" loading="lazy" onerror="this.src='https://via.placeholder.com/800x600/FFC19E/FFFFFF?text=❤️+Carga+tu+foto+❤️'">
+                    </div>
+                    <h2>${escapeHtml(foto.titulo)}</h2>
+                    <div class="caption"><i class="fas fa-star"></i> Momento inolvidable <i class="fas fa-star"></i></div>
+                    <div class="special-message">
+                        <i class="fas fa-grin-tongue-squint"></i> ${escapeHtml(foto.mensaje)}
+                        <div class="mother-joke" style="margin-top: 12px;"><i class="fas fa-camera-retro"></i>  ¡Foto #${i+1} de 10 · Podio al amor genuino!</div>
+                    </div>
+                </div>
+            `;
+            slidesContainer.appendChild(slide);
+        }
+        // Actualizar contador y mostrar primer slide
+        document.getElementById('totalSlides').innerText = totalSlides;
+        updateActiveSlideAndProgress();
+        addSwipeSupport();   // añadir soporte táctil para móvil
+        addImageTooltip();
+    }
+
+    // Función para escapar caracteres especiales (seguridad)
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    // Actualizar slide activo y barra de progreso
+    function updateActiveSlideAndProgress() {
+        const slides = document.querySelectorAll('.slide');
+        slides.forEach((slide, idx) => {
+            if (idx === currentIndex) {
+                slide.classList.add('active-slide');
+            } else {
+                slide.classList.remove('active-slide');
+            }
+        });
+        document.getElementById('currentSlide').innerText = currentIndex + 1;
+        const fill = document.getElementById('progressFill');
+        const percent = ((currentIndex + 1) / totalSlides) * 100;
+        fill.style.width = `${percent}%`;
+    }
+
+    // Navegación
+    function nextSlide() {
+        if (currentIndex < totalSlides - 1) {
+            currentIndex++;
+            updateActiveSlideAndProgress();
+            // pequeño feedback háptico (vibración opcional solo si soporta)
+            if (window.navigator && window.navigator.vibrate) window.navigator.vibrate(20);
+        } else {
+            // Mensaje final cómico
+            showComicAlert("🎉 ¡Mamá, final del Powerpoint! 🎉", "Eres tan genial que estas 10 fotos se quedan cortas. ¡Te AMO! ❤️ Vuelve a verlo cuando quieras.");
+        }
+    }
+
+    function prevSlide() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            updateActiveSlideAndProgress();
+            if (window.navigator && window.navigator.vibrate) window.navigator.vibrate(15);
+        } else {
+            showComicAlert("🤣 ¡Ya estamos en la portada, mamá! 🤣", "Presiona 'Siguiente' para descubrir las fotos más divertidas y emotivas. ¡Te quiero mucho!");
+        }
+    }
+
+    // Alertas personalizadas sin romper experiencia móvil (suave)
+    function showComicAlert(title, message) {
+        // Usamos una notificación simulada simpática sin alert nativo invasivo? mejor un pequeño modal improvisado o alert bonito pero simple.
+        // Para respetar la fluidez, usaremos un alert pero con texto amigable (en móvil funciona bien)
+        alert(`${title}\n\n${message}`);
+    }
+
+    // Añadir soporte de deslizamiento táctil (swipe) para móvil
+    function addSwipeSupport() {
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const container = document.querySelector('.presentation-container');
+        if (!container) return;
+
+        container.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        container.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const diff = touchEndX - touchStartX;
+            if (Math.abs(diff) > 50) { // umbral de deslizamiento
+                if (diff > 0) {
+                    // deslizar derecha -> anterior
+                    prevSlide();
+                } else {
+                    // deslizar izquierda -> siguiente
+                    nextSlide();
+                }
+            }
+        });
+    }
+
+    // Añadir pequeños tooltips o título a las fotos
+    function addImageTooltip() {
+        const allImgs = document.querySelectorAll('.img-frame img');
+        allImgs.forEach(img => {
+            if (!img.getAttribute('data-tooltip')) {
+                img.setAttribute('title', '❤️ ¡Clic para ver con amor! Esta foto es especial ❤️');
+                img.setAttribute('data-tooltip', 'true');
+            }
+        });
+    }
+
+    // Configurar eventos de botones y teclado
+    function bindEvents() {
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+        if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+
+        // Teclado para apoyo en tablets/teclados externos
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevSlide();
+            }
+        });
+    }
+
+    // Observador para actualizar tooltips dinámicamente después de cada cambio de slide (por si nuevas imágenes)
+    const observer = new MutationObserver(() => {
+        addImageTooltip();
+    });
+    observer.observe(slidesContainer, { childList: true, subtree: true });
+
+    // Iniciar la presentación
+    buildCompleteSlides();
+    bindEvents();
+
+    // Añadir un mensaje en consola súper claro para que el usuario pueda reemplazar las imágenes con facilidad
+    console.log("%c🎁✨ ¡Hola! Para poner tus 10 fotos REALES:", "color: #ff6347; font-size: 14px; font-weight: bold;");
+    console.log("%c1️⃣ Abre este código y busca el array 'fotosData' (línea ~125 aprox).", "color: #b85c1a; font-size: 12px;");
+    console.log("%c2️⃣ Cambia cada 'imgSrc' por la ruta de tu foto, ej: 'img/mama1.jpg' o una URL.", "color: #b85c1a; font-size: 12px;");
+    console.log("%c3️⃣ También puedes personalizar los títulos y mensajes (son cómicos/sentimentales). ¡Disfruta haciéndolo para mamá! 💐", "color: #e67e22; font-size: 12px;");
+    console.log("%c✨ Si quieres cambiar la foto de portada, modifica la imagen en 'portadaDiv' (línea 193) ✨", "color: #e67e22;");
+
+    // Actualización si se redimensiona o algo extra para mantener imágenes centradas
+    window.addEventListener('resize', () => {
+        addImageTooltip();
+    });
+</script>
+</body>
+</html>
